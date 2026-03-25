@@ -1,15 +1,31 @@
-import { Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ScrollView, Text, View } from "react-native";
 
 export default function Index() {
+  const [pokemons, setPokemons] = useState([]);
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  async function fetchData() {
+    try {
+      const response = await fetch(
+        "https://pokeapi.co/api/v2/ability/?limit=20&offset=20",
+      );
+      const data = await response.json();
+      setPokemons(data.results);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  }
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
-    </View>
+    <ScrollView>
+      {pokemons.map((pokemon: any, index) => (
+        <View key={pokemon.name || index.toString()}>
+          <Text>{pokemon.name}</Text>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
