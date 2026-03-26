@@ -25,7 +25,10 @@ export function PokemonCard({ pokemon }: { pokemon: PokemonDisplay }) {
 
   return (
     <Link
-      href={`/pages/PokemonDetails`}
+      href={{
+        pathname: `/pages/PokemonDetails`,
+        params: { name: pokemon.name },
+      }}
       className={`w-[45%] m-2 rounded-2xl p-4 items-center ${bgColor}`}
     >
       <View className={`w-full  items-center justify-center`}>
