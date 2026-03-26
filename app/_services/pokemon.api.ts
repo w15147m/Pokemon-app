@@ -1,4 +1,4 @@
-import { apiService } from "@/app/common/services/api.service";
+import { apiService } from "@/app/_common/services/api.service";
 
 export const pokemonApi = {
   async getPokemonList(limit: number = 20, offset: number = 20) {

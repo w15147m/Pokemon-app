@@ -1,8 +1,8 @@
 import {
   PokemonCard,
   PokemonDisplay,
-} from "@/app/common/components/PokemonCard";
-import { pokemonApi } from "@/app/services/pokemon.api";
+} from "@/app/_common/components/PokemonCard";
+import { pokemonApi } from "@/app/_services/pokemon.api";
 import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -47,7 +47,7 @@ export default function Index() {
         }}
       >
         {pokemons.map((pokemon) => (
-          <PokemonCard pokemon={pokemon} />
+          <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
       </ScrollView>
     </SafeAreaView>
