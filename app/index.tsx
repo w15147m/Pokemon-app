@@ -53,12 +53,12 @@ export default function Index() {
       <ScrollView>
         {/* <Stack.Screen options={{ title: "Home" }} /> */}
         {pokemons.map((pokemon) => (
-          <View key={pokemon.name} style={{ padding: 10, alignItems: "center" }}>
+          <View key={pokemon.name} className="p-3 items-center">
             <Image 
               source={{ uri: pokemon.image }} 
-              style={{ width: 100, height: 100 }} 
+              className="w-24 h-24"
             />
-            <Text style={{ marginTop: 8, fontSize: 16, textTransform: 'capitalize' }}>
+            <Text className="mt-2 text-base capitalize text-slate-800">
               {pokemon.name}
             </Text>
           </View>
