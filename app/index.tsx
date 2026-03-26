@@ -1,8 +1,11 @@
+import {
+  PokemonCard,
+  PokemonDisplay,
+} from "@/app/common/components/PokemonCard";
+import { pokemonApi } from "@/app/services/pokemon.api";
 import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { pokemonApi } from "@/app/services/pokemon.api";
-import { PokemonCard, PokemonDisplay } from "@/app/common/components/PokemonCard";
 
 export default function Index() {
   const [pokemons, setPokemons] = useState<PokemonDisplay[]>([]);
@@ -20,7 +23,9 @@ export default function Index() {
           return {
             id: details.id,
             name: pokemon.name,
-            image: details.sprites.other?.["official-artwork"]?.front_default || details.sprites.front_default,
+            image:
+              details.sprites.other?.["official-artwork"]?.front_default ||
+              details.sprites.front_default,
           };
         }),
       );
@@ -32,9 +37,17 @@ export default function Index() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', padding: 8 }}>
+      <ScrollView
+        contentContainerStyle={{
+          flexDirection: "row",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          paddingTop: 8,
+          paddingBottom: 20,
+        }}
+      >
         {pokemons.map((pokemon) => (
-          <PokemonCard key={pokemon.id} pokemon={pokemon} />
+          <PokemonCard pokemon={pokemon} />
         ))}
       </ScrollView>
     </SafeAreaView>
