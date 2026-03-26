@@ -1,48 +1,30 @@
 import { useEffect, useState } from "react";
-import { ScrollView, Text, View, Image } from "react-native";
+import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-interface PokemonDisplay {
-  name: string;
-  image: string;
-}
+import { pokemonApi } from "@/app/services/pokemon.api";
+import { PokemonCard, PokemonDisplay } from "@/app/common/components/PokemonCard";
 
 export default function Index() {
   const [pokemons, setPokemons] = useState<PokemonDisplay[]>([]);
+
   useEffect(() => {
     fetchData();
   }, []);
 
   async function fetchData() {
     try {
-      const response = await fetch(
-        "https://pokeapi.co/api/v2/pokemon/?limit=20&offset=20",
-      );
-      const data = await response.json();
+      const data = await pokemonApi.getPokemonList(20, 20);
       const detailedPokemons = await Promise.all(
         data.results.map(async (pokemon: any) => {
-          const res = await fetch(pokemon.url);
-          const details = await res.json();
+          const details = await pokemonApi.getPokemonDetails(pokemon.url);
           return {
+            id: details.id,
             name: pokemon.name,
-            image: details.sprites.front_default, // main sprite
+            image: details.sprites.other?.["official-artwork"]?.front_default || details.sprites.front_default,
           };
         }),
       );
-      console.log(detailedPokemons);
       setPokemons(detailedPokemons);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-  }
-
-  async function fetchPokemonInfo() {
-    try {
-      const response = await fetch(
-        "https://pokeapi.co/api/v2/ability/?limit=20&offset=20",
-      );
-      const data = await response.json();
-      setPokemons(data.results);
     } catch (error) {
       console.error("Error fetching data:", error);
     }
@@ -50,18 +32,9 @@ export default function Index() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView>
-        {/* <Stack.Screen options={{ title: "Home" }} /> */}
+      <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', padding: 8 }}>
         {pokemons.map((pokemon) => (
-          <View key={pokemon.name} className="p-3 items-center">
-            <Image 
-              source={{ uri: pokemon.image }} 
-              className="w-24 h-24"
-            />
-            <Text className="mt-2 text-base capitalize text-slate-800">
-              {pokemon.name}
-            </Text>
-          </View>
+          <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
       </ScrollView>
     </SafeAreaView>
